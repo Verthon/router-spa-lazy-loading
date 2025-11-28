@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>a11y labs</title>
+  </head>
+  <body>
+    <div id="<%= mountId %>"></div>
+    <script>
+      console.log('Initial loading...');
+
+      const rootEl = document.getElementById('<%= mountId %>');
+      if (rootEl) {
+        rootEl.innerHTML = `
+          <div role="status" aria-live="polite" aria-label="Application loading" style="
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 18px;
+            color: #333;
+          ">
+            Initial Loading ...
+          </div>
+        `;
+      }
+    </script>
+  </body>
+</html>
