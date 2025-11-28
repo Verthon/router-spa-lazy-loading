@@ -16,8 +16,10 @@
   "devDependencies": {
     "@rsbuild/core": "^1.6.7",
     "@rsbuild/plugin-react": "^1.4.2",
+    "@tailwindcss/postcss": "^4.1.17",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
+    "tailwindcss": "^4.1.17",
     "typescript": "^5.9.3"
   }
 }
