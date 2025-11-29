@@ -1,36 +1,51 @@
-# Rsbuild project
+# React Router SPA Lazy loading conundrum
 
-## Setup
+## Root cause
 
-Install the dependencies:
+Root cause: <https://github.com/remix-run/react-router/issues/12474>
 
-```bash
-pnpm install
+Router v7 simply uses the React.startTransition for the state updates.
+**Pre v7** Navigation as urgent state update
+
+**Current** `startTransition` keeps old UI visible while preparing new UI in background
+
+## Workarounds
+
+1. Wrap each element of route in Suspense and add the unique `key` to it
+
+React sees different key, then unmounts old Suspense, mounts new Suspense, then new Suspense boundary triggers fallback properly.
+
+```tsx
+<Route
+          path="contact"
+          element={
+            <Suspense key="contact" fallback={<div>Loading page...</div>}>
+              <Contact />
+            </Suspense>
+          }
+        />
 ```
 
-## Get started
+2. DIY Loading state per Layout with useNavigation. useNavigation seems to use the React state <https://github.com/remix-run/react-router/blob/main/packages/react-router/lib/hooks.tsx#L1318>
 
-Start the dev server, and the app will be available at [http://localhost:3000](http://localhost:3000).
+<https://reactrouter.com/api/hooks/useNavigation#usenavigation>
 
-```bash
-pnpm run dev
+This hook is **only** available in the:
+
+- framework mode
+- data mode
+
+```tsx
+import { Outlet, useNavigation } from "react-router";
+
+export default function MainLayout() {
+  const navigation = useNavigation();
+
+  return (
+    <div>
+      {navigation.state === "loading" ? <div> Loading overlay... </div> : null}
+      <Outlet />
+    </div>
+  );
+}
 ```
-
-Build the app for production:
-
-```bash
-pnpm run build
-```
-
-Preview the production build locally:
-
-```bash
-pnpm run preview
-```
-
-## Learn more
-
-To learn more about Rsbuild, check out the following resources:
-
-- [Rsbuild documentation](https://rsbuild.rs) - explore Rsbuild features and APIs.
-- [Rsbuild GitHub repository](https://github.com/web-infra-dev/rsbuild) - your feedback and contributions are welcome!

@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -7,6 +7,7 @@ import {
 } from "react-router";
 import App from "./App";
 import { Layout } from "./components/Layout";
+import { ProcessLayout } from "./components/ProcessLayout";
 import "./index.css";
 
 const Home = lazy(
@@ -17,6 +18,9 @@ const About = lazy(
 );
 const Contact = lazy(
   () => import(/* webpackChunkName: "page-contact" */ "./pages/Contact")
+);
+const Process = lazy(
+  () => import(/* webpackChunkName: "page-process" */ "./pages/Process")
 );
 
 export const router = createBrowserRouter(
@@ -29,9 +33,46 @@ export const router = createBrowserRouter(
           </Layout>
         }
       >
-        <Route index Component={Home} />
-        <Route path="about" Component={About} />
-        <Route path="contact" Component={Contact} />
+        <Route
+          index
+          element={
+            <Suspense key='home' fallback={<div>Loading page...</div>}>
+              <Home />
+            </Suspense>
+          }
+        />
+        <Route
+          path="about"
+          element={
+            <Suspense key="about" fallback={<div>Loading page...</div>}>
+              <About />
+            </Suspense>
+          }
+        />
+        <Route
+          path="contact"
+          element={
+            <Suspense key="contact" fallback={<div>Loading page...</div>}>
+              <Contact />
+            </Suspense>
+          }
+        />
+      </Route>
+      <Route
+        element={
+          <ProcessLayout>
+            <Outlet />
+          </ProcessLayout>
+        }
+      >
+        <Route
+          path="process"
+          element={
+            <Suspense key="process" fallback={<div>Loading page...</div>}>
+              <Process />
+            </Suspense>
+          }
+        />
       </Route>
     </Route>
   )

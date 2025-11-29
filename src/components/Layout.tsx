@@ -37,6 +37,16 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 Contact
               </NavLink>
             </li>
+            <li>
+              <NavLink
+                to="/process"
+                className={({ isActive }) =>
+                  isActive ? "text-blue-400 font-bold" : "text-white hover:text-blue-300"
+                }
+              >
+                Process
+              </NavLink>
+            </li>
           </ul>
         </nav>
       </header>
@@ -76,6 +86,16 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 }
               >
                 Contact
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/process"
+                className={({ isActive }) =>
+                  isActive ? "text-blue-400 font-bold" : "text-white hover:text-blue-300"
+                }
+              >
+                Process
               </NavLink>
             </li>
           </ul>
