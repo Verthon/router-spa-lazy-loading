@@ -8,6 +8,10 @@ import {
 import App from "./App";
 import { Layout } from "./components/Layout";
 import { ProcessLayout } from "./components/ProcessLayout";
+import { PublicLayout } from "./components/PublicLayout";
+import { PrivateRoute } from "./components/PrivateRoute";
+import Forbidden from "./pages/Forbidden";
+import NotFound from "./pages/NotFound";
 import "./index.css";
 
 const Home = lazy(
@@ -28,9 +32,11 @@ export const router = createBrowserRouter(
     <Route path="/" Component={App}>
       <Route
         element={
-          <Layout>
-            <Outlet />
-          </Layout>
+          <PrivateRoute>
+            <Layout>
+              <Outlet />
+            </Layout>
+          </PrivateRoute>
         }
       >
         <Route
@@ -60,9 +66,11 @@ export const router = createBrowserRouter(
       </Route>
       <Route
         element={
-          <ProcessLayout>
-            <Outlet />
-          </ProcessLayout>
+          <PrivateRoute>
+            <ProcessLayout>
+              <Outlet />
+            </ProcessLayout>
+          </PrivateRoute>
         }
       >
         <Route
@@ -73,6 +81,16 @@ export const router = createBrowserRouter(
             </Suspense>
           }
         />
+      </Route>
+      <Route
+        element={
+          <PublicLayout>
+            <Outlet />
+          </PublicLayout>
+        }
+      >
+        <Route path="forbidden" element={<Forbidden />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Route>
   )

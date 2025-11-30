@@ -6,9 +6,11 @@
   "scripts": {
     "build": "rsbuild build",
     "dev": "rsbuild dev --open",
-    "preview": "rsbuild preview"
+    "preview": "rsbuild preview",
+    "test:browser": "vitest run"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.90.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router": "^7.9.6"
@@ -19,7 +21,11 @@
     "@tailwindcss/postcss": "^4.1.17",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^5.1.1",
+    "@vitest/browser-playwright": "^4.0.14",
     "tailwindcss": "^4.1.17",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14",
+    "vitest-browser-react": "^2.0.2"
   }
 }
